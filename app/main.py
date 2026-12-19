@@ -25,11 +25,11 @@ def create_app() -> FastAPI:
     configure_logging(settings.log_level)
 
     app = FastAPI(
-        title="Camoufox Markdown API",
+        title="Camoucat Markdown API",
         version="0.1.0",
         description=(
             "Protected URL-to-Markdown API that fetches rendered webpages with "
-            "Camoufox and converts them with MarkItDown."
+            "Camoucat and converts them with MarkItDown."
         ),
         openapi_tags=[
             {

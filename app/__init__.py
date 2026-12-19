@@ -1,1 +1,1 @@
-"""Application package for the local Camoufox API."""
+"""Application package for the local Camoucat API."""

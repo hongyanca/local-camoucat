@@ -15,7 +15,7 @@ router = APIRouter(prefix="/v1", tags=["conversion"])
     status_code=status.HTTP_200_OK,
     summary="Convert a webpage URL into Markdown",
     description=(
-        "Authenticates the request, fetches the rendered HTML with Camoufox, "
+        "Authenticates the request, fetches the rendered HTML with Camoucat, "
         "and converts the result to Markdown with MarkItDown."
     ),
     responses={
@@ -41,7 +41,7 @@ async def convert_url(
     status_code=status.HTTP_200_OK,
     summary="Fetch a webpage URL and return cleaned HTML",
     description=(
-        "Authenticates the request, fetches the rendered HTML with Camoufox, "
+        "Authenticates the request, fetches the rendered HTML with Camoucat, "
         "strips all <style>, <script>, <link>, and <noscript> tags along with "
         "inline style attributes, and returns the cleaned HTML."
     ),

@@ -1,13 +1,13 @@
 # local-camoufox
 
-`local-camoufox` is a FastAPI service that accepts a URL, fetches the rendered page with Camoufox, and returns either converted Markdown or cleaned raw HTML behind an API key.
+`local-camoufox` is a FastAPI service that accepts a URL, fetches the rendered page with Camoucat, and returns either converted Markdown or cleaned raw HTML behind an API key.
 
-By default the service runs Camoufox with `headless="virtual"`, which uses a virtual display instead of standard headless mode.
+By default the service runs Camoucat with `headless="virtual"`, which uses a virtual display instead of standard headless mode.
 
 ## Requirements
 
 - Python 3.13+
-- Camoufox runtime dependencies available on the host
+- Camoucat runtime dependencies available on the host
 - `xvfb` installed when running on Linux outside Docker
 
 ## Configuration
@@ -20,10 +20,12 @@ REQUEST_TIMEOUT_SECONDS=30
 MAX_URL_LENGTH=2048
 ALLOW_PRIVATE_IPS=false
 LOG_LEVEL=INFO
-CAMOUFOX_HEADLESS=virtual
-CAMOUFOX_WAIT_UNTIL=networkidle
-CAMOUFOX_POST_LOAD_WAIT_MS=0
+CAMOUCAT_HEADLESS=true
+CAMOUCAT_WAIT_UNTIL=networkidle
+CAMOUCAT_POST_LOAD_WAIT_MS=0
 ```
+
+Legacy `CAMOUFOX_*` environment variables are also accepted as fallbacks.
 
 ## Run locally
 
@@ -157,6 +159,6 @@ curl -X POST "http://localhost:8000/v1/convert" \
   }'
 ```
 
-The Docker image prefetches Camoufox browser assets during build. If your deployment environment needs additional browser libraries, install them in the image or base image you use.
+The Docker image prefetches Camoucat browser assets during build. If your deployment environment needs additional browser libraries, install them in the image or base image you use.
 
-The container image installs `xvfb`, and the default env configuration uses `CAMOUFOX_HEADLESS=virtual`.
+The container image installs `xvfb`, and the default env configuration uses `CAMOUCAT_HEADLESS=virtual`.

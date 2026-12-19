@@ -16,9 +16,7 @@ COPY app ./app
 COPY main.py ./
 COPY .env.example ./
 
-RUN python -m camoufox sync && \
-    python -m camoufox set official/prerelease && \
-    python -m camoufox fetch
+RUN python -m camoucat fetch
 
 FROM python:3.13-slim AS runtime
 
@@ -60,7 +58,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /app /app
-COPY --from=build /root/.cache/camoufox /root/.cache/camoufox
+COPY --from=build /root/.cache/camoucat /root/.cache/camoucat
 
 EXPOSE 8000
 

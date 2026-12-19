@@ -2,7 +2,7 @@ import logging
 from time import perf_counter
 from typing import Literal
 
-from camoufox.async_api import AsyncCamoufox
+from camoucat.async_api import AsyncCamoucat
 from playwright.async_api import Error as PlaywrightError
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
@@ -11,12 +11,12 @@ from app.utils.exceptions import FetchFailedError, FetchTimeoutError
 logger = logging.getLogger(__name__)
 
 
-class CamoufoxClient:
+class CamoucatClient:
     def __init__(
         self,
         *,
         timeout_seconds: float,
-        headless: bool | Literal["virtual"] = "virtual",
+        headless: bool | Literal["virtual", "virtual-gpu"] = "virtual",
         wait_until: str = "networkidle",
         post_load_wait_ms: int = 0,
     ) -> None:
@@ -30,7 +30,7 @@ class CamoufoxClient:
         started = perf_counter()
 
         try:
-            async with AsyncCamoufox(headless=self.headless) as browser:
+            async with AsyncCamoucat(headless=self.headless) as browser:
                 page = await browser.new_page()
                 page.set_default_navigation_timeout(timeout_ms)
                 page.set_default_timeout(timeout_ms)
@@ -43,24 +43,24 @@ class CamoufoxClient:
                 await page.close()
         except PlaywrightTimeoutError as exc:
             logger.warning(
-                "Camoufox timed out fetching url=%s duration_seconds=%.3f",
+                "Camoucat timed out fetching url=%s duration_seconds=%.3f",
                 url,
                 perf_counter() - started,
             )
             raise FetchTimeoutError() from exc
         except PlaywrightError as exc:
-            logger.warning("Camoufox failed for url=%s error=%s", url, exc)
+            logger.warning("Camoucat failed for url=%s error=%s", url, exc)
             raise FetchFailedError() from exc
         except Exception as exc:
-            logger.exception("Unexpected Camoufox failure for url=%s", url)
+            logger.exception("Unexpected Camoucat failure for url=%s", url)
             raise FetchFailedError() from exc
 
         if not html.strip():
-            logger.warning("Camoufox returned empty HTML for url=%s", url)
+            logger.warning("Camoucat returned empty HTML for url=%s", url)
             raise FetchFailedError()
 
         logger.info(
-            "Fetched HTML with Camoufox for url=%s duration_seconds=%.3f",
+            "Fetched HTML with Camoucat for url=%s duration_seconds=%.3f",
             url,
             perf_counter() - started,
         )

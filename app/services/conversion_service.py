@@ -7,7 +7,7 @@ from typing import Protocol
 from bs4 import BeautifulSoup, Doctype
 from fastapi import Depends
 
-from app.clients.camoufox_client import CamoufoxClient
+from app.clients.camoucat_client import CamoucatClient
 from app.clients.markitdown_client import MarkItDownClient
 from app.config import Settings, get_settings
 from app.utils.validators import ensure_url_target_allowed, normalize_url
@@ -196,11 +196,11 @@ def _filter_lines(markdown: str) -> str:
 def get_conversion_service(
     settings: Settings = Depends(get_settings),
 ) -> ConversionService:
-    fetcher = CamoufoxClient(
+    fetcher = CamoucatClient(
         timeout_seconds=settings.request_timeout_seconds,
-        headless=settings.camoufox_headless,
-        wait_until=settings.camoufox_wait_until,
-        post_load_wait_ms=settings.camoufox_post_load_wait_ms,
+        headless=settings.camoucat_headless,
+        wait_until=settings.camoucat_wait_until,
+        post_load_wait_ms=settings.camoucat_post_load_wait_ms,
     )
     converter = MarkItDownClient()
     return ConversionService(settings=settings, fetcher=fetcher, converter=converter)

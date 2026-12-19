@@ -2,10 +2,10 @@ from functools import lru_cache
 import logging
 from typing import Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-CamoufoxHeadlessMode = bool | Literal["virtual"]
+CamoucatHeadlessMode = bool | Literal["virtual", "virtual-gpu"]
 
 
 class Settings(BaseSettings):
@@ -14,11 +14,22 @@ class Settings(BaseSettings):
     max_url_length: int = Field(default=2048, ge=128, le=8192)
     allow_private_ips: bool = False
     log_level: str = "INFO"
-    camoufox_headless: CamoufoxHeadlessMode = "virtual"
-    camoufox_wait_until: Literal["commit", "domcontentloaded", "load", "networkidle"] = (
-        "networkidle"
+    camoucat_headless: CamoucatHeadlessMode = Field(
+        default="virtual",
+        validation_alias=AliasChoices("camoucat_headless", "camoufox_headless"),
     )
-    camoufox_post_load_wait_ms: int = Field(default=0, ge=0, le=10_000)
+    camoucat_wait_until: Literal["commit", "domcontentloaded", "load", "networkidle"] = Field(
+        default="networkidle",
+        validation_alias=AliasChoices("camoucat_wait_until", "camoufox_wait_until"),
+    )
+    camoucat_post_load_wait_ms: int = Field(
+        default=0,
+        ge=0,
+        le=10_000,
+        validation_alias=AliasChoices(
+            "camoucat_post_load_wait_ms", "camoufox_post_load_wait_ms"
+        ),
+    )
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -47,9 +47,9 @@ def build_settings() -> Settings:
         max_url_length=2048,
         allow_private_ips=False,
         log_level="INFO",
-        camoufox_headless="virtual",
-        camoufox_wait_until="networkidle",
-        camoufox_post_load_wait_ms=0,
+        camoucat_headless="virtual",
+        camoucat_wait_until="networkidle",
+        camoucat_post_load_wait_ms=0,
     )
 
 
@@ -615,3 +615,20 @@ def test_convert_url_to_markdown_applies_hindustantimes_filter(
     assert "HEADER" not in result.markdown
     assert "FOOTER" not in result.markdown
     assert "content" in result.markdown
+
+
+def test_settings_supports_legacy_camoufox_env_vars(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("CAMOUCAT_HEADLESS", raising=False)
+    monkeypatch.delenv("CAMOUCAT_WAIT_UNTIL", raising=False)
+    monkeypatch.delenv("CAMOUCAT_POST_LOAD_WAIT_MS", raising=False)
+    monkeypatch.setenv("CAMOUFOX_HEADLESS", "true")
+    monkeypatch.setenv("CAMOUFOX_WAIT_UNTIL", "domcontentloaded")
+    monkeypatch.setenv("CAMOUFOX_POST_LOAD_WAIT_MS", "250")
+
+    settings = Settings()
+
+    assert settings.camoucat_headless is True
+    assert settings.camoucat_wait_until == "domcontentloaded"
+    assert settings.camoucat_post_load_wait_ms == 250

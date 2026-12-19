@@ -1,11 +1,11 @@
 [project]
 name = "local-camoufox"
 version = "0.1.0"
-description = "FastAPI service that fetches webpages with Camoufox and converts them to Markdown."
+description = "FastAPI service that fetches webpages with Camoucat and converts them to Markdown."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "cloverlabs-camoufox>=0.6.0",
+    "camoucat>=0.5.13",
     "fastapi[standard]>=0.136.1",
     "markitdown",
     "pydantic-settings>=2.14.1",
