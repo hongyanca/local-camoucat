@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 
 docker builder prune --all --force
-docker build -t local-camoufox:latest -t local-camoufox:$(date "+%Y%m%d").1 . --push
+docker build -t local-camoucat:latest -t local-camoucat:latest -t local-camoucat:$(date "+%Y%m%d").1 .

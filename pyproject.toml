@@ -1,21 +1,19 @@
 [project]
-name = "local-camoufox"
-version = "0.1.0"
+name = "local-camoucat"
+version = "0.2.0"
 description = "FastAPI service that fetches webpages with Camoucat and converts them to Markdown."
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
-    "camoucat>=0.5.13",
-    "fastapi[standard]>=0.136.1",
-    "markitdown",
-    "pydantic-settings>=2.14.1",
-    "python-dotenv>=1.2.2",
+  "camoucat>=0.5.13",
+  "fastapi[standard]>=0.170.9",
+  "markitdown>=0.1.10",
+  "pydantic-settings>=2.16.4",
+  "python-dotenv>=1.2.5",
 ]
 
 [dependency-groups]
-dev = [
-    "pytest>=9.0.3",
-]
+dev = ["pytest>=9.2.0"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

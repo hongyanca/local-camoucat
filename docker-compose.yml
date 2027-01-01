@@ -1,6 +1,6 @@
 services:
-  local-camoufox:
-    image: homeryan/local-camoufox:latest
+  local-camoucat:
+    image: homeryan/local-camoucat:latest
     build:
       context: .
       dockerfile: Dockerfile

@@ -1,12 +1,12 @@
-# local-camoufox
+# local-camoucat
 
-`local-camoufox` is a FastAPI service that accepts a URL, fetches the rendered page with Camoucat, and returns either converted Markdown or cleaned raw HTML behind an API key.
+`local-camoucat` is a FastAPI service that accepts a URL, fetches the rendered page with Camoucat, and returns either converted Markdown or cleaned raw HTML behind an API key.
 
 By default the service runs Camoucat with `headless="virtual"`, which uses a virtual display instead of standard headless mode.
 
 ## Requirements
 
-- Python 3.13+
+- Python 3.14+
 - Camoucat runtime dependencies available on the host
 - `xvfb` installed when running on Linux outside Docker
 
@@ -139,13 +139,13 @@ uv run pytest
 Build:
 
 ```bash
-docker build -t local-camoufox:latest .
+docker build -t local-camoucat:latest .
 ```
 
 Run:
 
 ```bash
-docker run --rm -p 8000:8000 --env-file .env local-camoufox:latest
+docker run --rm -p 8000:8000 --env-file .env local-camoucat:latest
 ```
 
 Test the running container:
